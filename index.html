@@ -21,8 +21,8 @@ article select{max-width:100%;padding:5px}article small{display:block;color:#855
 <dialog id=searchBox><div class=row>பொருட்களைத் தேடுங்கள்<button onclick="searchBox.close()">×</button></div><input type=search placeholder="தேடல்" oninput="findItems(this.value)"><div id=results></div></dialog>
 <script>
 const names=['பால்கோவா','நாட்டுச் சர்க்கரை','ஏலக்காய்','மிளகு','நெய்','நெய்','நெய்','நெய்','பால்கோவா பன்','ஊட்டி சாக்லேட்']
-const price=[100,95,180,110,100,200,450,900]
-const weight=['250 கிராம்','1 கிலோ','50 கிராம்','100 கிராம்','100 மி.லி.','200 மி.லி.','500 மி.லி.','1 லிட்டர்']
+const price=[100,95,180,110,100,200,450,900,40]
+const weight=['250 கிராம்','1 கிலோ','50 கிராம்','100 கிராம்','100 மி.லி.','200 மி.லி.','500 மி.லி.','1 லிட்டர்','1 பன்']
 const saved=JSON.parse(localStorage.basket||'[]')
 const q=price.map((_,i)=>Number.isSafeInteger(saved[i])&&saved[i]>0?saved[i]:0)
 const cards=[0,4,8,9,1,2,3]
@@ -34,7 +34,7 @@ function render(){
  const n=names[i], j=i===4?size:i
  const photo=i>=8?`<div class="pack" style="background:${i===8?'#e99b29':'#ffc319'}"><img src="logo.webp" alt="">${i===8?'Palkova Bun':'Ooty Chocolate'}</div>`:`<img src="${i===4?'ghee':'p'+i}.webp" alt="${n}">`
  const unit=i===4?`<select aria-label="நெய் அளவு" onchange="size=Number(this.value);render()">${[4,5,6,7].map(k=>`<option value="${k}" ${size===k?'selected':''}>${weight[k]}</option>`).join('')}</select>`:weight[i]||''
- const action=i>=8?`<a href="${wa(n+' விலை மற்றும் அளவு தெரிவிக்கவும்.')}" target="_blank" rel="noopener">விலை கேட்க ↗</a>`:`<div class=row><strong>₹${price[j]}</strong><button aria-label="${n} சேர்க்க" onclick="change(${j},1);cart.showModal()">+</button></div>`
+ const action=i===9?`<a href="${wa(n+' விலை மற்றும் அளவு தெரிவிக்கவும்.')}" target="_blank" rel="noopener">விலை கேட்க ↗</a>`:`<div class=row><strong>₹${price[j]}</strong><button aria-label="${n} சேர்க்க" onclick="change(${j},1);cart.showModal()">+</button></div>`
  return `<article id="p${i}">${photo}<div><h3>${n}</h3>${unit}${[0,8,9].includes(i)?'<small>தயாரித்த நாள் முதல் 15 நாட்கள்</small>':''}${action}</div></article>`
  }).join('')
  change(0,0)
