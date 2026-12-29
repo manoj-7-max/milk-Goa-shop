@@ -6,12 +6,12 @@ main{padding:5.5vw 7%;background:linear-gradient(90deg,#fff6e3ed,#fff4dfab 33%,t
 section,footer{padding:40px 6%}h2{font-size:clamp(22px,2.2vw,40px)}select{background:transparent;color:inherit;font:inherit;padding:8px;border:1px solid #d4cfbb;border-radius:12px}article{border:1px solid #e9e3d3;border-radius:18px;overflow:hidden;background:white}img{width:100%;aspect-ratio:1.26;object-fit:cover}article>div{padding:14px}h3{font-size:19px}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}article button{background:#244825;color:white;border-radius:50%;width:37px;height:37px;justify-content:center;font-size:24px}footer{background:#18391f;color:#fff7dc}dialog{color:inherit;background:#fffdf6;border:none;border-radius:20px;width:min(94%,510px);padding:26px}dialog::backdrop{background:#101c11a6}dialog button{font-size:24px}dialog .btn{font-size:15px}input{width:100%;padding:12px;font:inherit;margin:15px 0;border:1px solid #999;border-radius:10px}hr{border:1px solid #eee7d6}
 @media(max-width:870px){nav{display:none}#grid{grid-template-columns:1fr 1fr;gap:10px}.brand{font-size:16px;gap:4px}.brand small{font-size:13px}.btn{padding:9px 14px;font-size:13px;gap:6px}header{padding:12px 4%}article>div{padding:9px}h3{font-size:15px}section{padding:26px 4%}select{font-size:12px;max-width:42%}}
 @media(max-width:670px){main{background:linear-gradient(#fff4df 48%,transparent 66%),url(main.webp) right bottom/auto 57% no-repeat,#fff4df;padding:30px 5% 67vw}main p{max-width:none}h1{font-size:9vw}#bag span{display:none}header .row{gap:14px}h2{font-size:19px}article{font-size:13px}}
-article select{max-width:100%;padding:5px}article small{display:block;color:#85561b}article a{font-weight:600;text-decoration:underline}article img{aspect-ratio:5/4}
+article select{max-width:100%;padding:5px}article small{display:block;color:#85561b}article a{font-weight:600;text-decoration:underline}article img{aspect-ratio:5/4}.stock-label{display:inline-block;color:#962d24;background:#fceae7;border-radius:10px;padding:4px 8px;font-size:12px;font-weight:700}article button:disabled{background:#aaa;color:white;cursor:not-allowed}
 </style>
 <link rel="icon" href="logo.webp"><dialog id="logo"><button aria-label="மூடு" style="margin-left:auto" onclick="this.parentElement.close()">×</button><img style="aspect-ratio:1" src="logo.webp" alt="ஐந்திணை களஞ்சியம்"></dialog><header><div class=brand><button aria-label="லோகோவைப் பெரிதாக்கு" onclick="document.querySelector('#logo').showModal()"><img style="width:clamp(54px,6vw,80px);aspect-ratio:1;border-radius:50%" src="logo.webp" alt="ஐந்திணை களஞ்சியம்"></button><a href="#"><div><small>ஐந்திணை</small>களஞ்சியம்</div></a></div>
 <nav><a href="#">முகப்பு</a><a href="#shop">பொருட்கள்</a><a href="#about">எங்களைப் பற்றி</a></nav><div class=row><button aria-label="தேடல்" onclick="searchBox.showModal()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></button><button id=bag class=btn onclick="cart.showModal()" aria-label="கூடை"><svg viewBox="0 0 24 24"><path d="M4 7H20L21 22H3ZM8 10V6M8 6a4 4 0 0 1 8 0v4"/></svg><span>கூடை</span><i id=count>0</i></button></div></header>
 <main><b>ஐந்திணை களஞ்சியம்</b><h1>நம் மண்ணின்<br><em>இயற்கைச் சுவை</em></h1><p>பாரம்பரிய பால்கோவா, நாட்டுச் சர்க்கரை மற்றும் மணமிக்க மசாலாப் பொருட்கள் உங்கள் இல்லத்திற்கு.</p><a class=btn href="#shop">பொருட்களைப் பார்க்க <svg viewBox="0 0 24 24"><path d="M2 12H22M14 4L22 12L14 20"/></svg></a></main>
-<section id=shop><div class=row><h2>எங்கள் பொருட்கள்</h2><select id=category aria-label="வகை" onchange="render()"><option>அனைத்தும்</option><option>இனிப்புகள்</option><option>மசாலாப் பொருட்கள்</option><option>பால் பொருட்கள்</option><option>மூலிகைத் தேநீர்</option></select></div><div id=grid></div><small>நாட்டுச் சர்க்கரை, ஏலக்காய், மிளகு ஆகியவற்றுக்கு மாதிரி விலைகள் காட்டப்பட்டுள்ளன. ஆர்டர் செய்வதற்கு முன் கடையிடம் விலையை உறுதிப்படுத்தவும்.</small></section>
+<section id=shop><div class=row><h2>எங்கள் பொருட்கள்</h2><select id=category aria-label="வகை" onchange="render()"><option>அனைத்தும்</option><option>இனிப்புகள்</option><option>மசாலாப் பொருட்கள்</option><option>பால் பொருட்கள்</option><option>மூலிகைத் தேநீர்</option></select></div><div id=grid></div><small>நாட்டுச் சர்க்கரைக்கு மாதிரி விலை காட்டப்பட்டுள்ளது. ஆர்டர் செய்வதற்கு முன் கடையிடம் விலையை உறுதிப்படுத்தவும்.</small></section>
 <footer id=about><h2>ஐந்திணை களஞ்சியம்</h2>தமிழ்நாட்டின் தனித்துவம், எங்கள் பெருமை.<p>பாரம்பரிய இனிப்புகள் முதல் அன்றாடச் சமையலுக்கான இயற்கைப் பொருட்கள் வரை இங்கே தேர்வு செய்யலாம்.</p><hr style="opacity:.3"><h3>கடை முகவரி</h3>
 <p>கடை எண் 2, சித்தாமூர் – சூணாம்பேடு சாலை,<br>செய்யூர் வட்டம், செங்கல்பட்டு மாவட்டம்,<br>தமிழ்நாடு – 603313.</p>
 <a href="tel:+919789668289">தொலைபேசி +91 97896 68289</a>
@@ -23,10 +23,13 @@ article select{max-width:100%;padding:5px}article small{display:block;color:#855
 const teas=['புதினா','பசுமஞ்சள்','ஆவாரம்பூ','கொய்யா இலை','லெமன் கிராஸ்','சுக்குமல்லி','நாவல் விதை','செம்பருத்தி']
 let tea=0
 const names=['பால்கோவா','நாட்டுச் சர்க்கரை','ஏலக்காய்','மிளகு','நெய்','நெய்','நெய்','நெய்','பால்கோவா பன்','ஊட்டி சாக்லேட்',...teas.map(()=>'மூலிகைத் தேநீர்')]
-const price=[100,95,180,110,100,200,450,900,40,100,...teas.map(()=>20)]
-const weight=['250 கிராம்','1 கிலோ','50 கிராம்','100 கிராம்','100 மி.லி.','200 மி.லி.','500 மி.லி.','1 லிட்டர்','1 பன்','100 கிராம்',...teas.map(t=>t+' · 1 கப் (கடையில் மட்டும்)')]
+const price=[100,95,3200,1000,100,200,450,900,40,100,...teas.map(()=>20)]
+const weight=['250 கிராம்','1 கிலோ','1 கிலோ','1 கிலோ','100 மி.லி.','200 மி.லி.','500 மி.லி.','1 லிட்டர்','1 பன்','100 கிராம்',...teas.map(t=>t+' · 1 கப் (கடையில் மட்டும்)')]
+const outOfStock=new Set([3])
 const saved=JSON.parse(localStorage.basket||'[]')
-const q=price.map((_,i)=>Number.isSafeInteger(saved[i])&&saved[i]>0?saved[i]:0)
+// Remove old pack selections once so a 50 g selection never becomes 1 kg.
+if(localStorage.spicePackVersion!=='2026-12-29'){saved[2]=0;saved[3]=0;localStorage.spicePackVersion='2026-12-29'}
+const q=price.map((_,i)=>!outOfStock.has(i)&&Number.isSafeInteger(saved[i])&&saved[i]>0?saved[i]:0)
 const cards=[0,4,8,9,10,1,2,3]
 const wa=msg=>'https://wa.me/919789668289?text='+encodeURIComponent(msg)
 let size=4
@@ -37,18 +40,18 @@ function render(){
  const file=({0:'palkova',4:'ghee',8:'bun',9:'chocolate',10:'tea'})[i]||'p'+i
  const photo=`<img src="${file}.webp" alt="${n}">`
  const unit=i===10?`<select style="width:100%;margin:6px 0" aria-label="தேநீர் வகை" onchange="tea=this.selectedIndex;render()">${teas.map((t,k)=>`<option ${tea===k?'selected':''}>${t}</option>`).join('')}</select>`:i===4?`<select aria-label="நெய் அளவு" onchange="size=Number(this.value);render()">${[4,5,6,7].map(k=>`<option value="${k}" ${size===k?'selected':''}>${weight[k]}</option>`).join('')}</select>`:weight[i]||''
- const action=`<div class=row><strong>₹${price[j]}${i===10?' / கப்':''}</strong><button aria-label="${n} சேர்க்க" onclick="change(${j},1);cart.showModal()">+</button></div>`
+ const action=`<div class=row><strong>₹${price[j]}${i===10?' / கப்':''}</strong>${outOfStock.has(j)?'<span class="stock-label">Out of Stock</span>':`<button aria-label="${n} சேர்க்க" onclick="change(${j},1);cart.showModal()">+</button>`}</div>`
  return `<article id="p${i}">${photo}<div><h3>${n}</h3>${unit}${i===10?'<small>கடையில் அருந்த மட்டும்</small>':''}${[0,8,9].includes(i)?'<small>தயாரித்த நாள் முதல் 15 நாட்கள்</small>':''}${action}</div></article>`
  }).join('')
  change(0,0)
 }
 function change(i,d){
- q[i]=Math.max(0,q[i]+d)
+ q[i]=outOfStock.has(i)?0:Math.max(0,q[i]+d)
  localStorage.basket=JSON.stringify(q)
  count.textContent=q.reduce((a,b)=>a+b)
  const ids=price.map((_,k)=>k).filter(k=>q[k])
  const total=ids.reduce((a,k)=>a+price[k]*q[k],0)
- const label=ids.some(k=>k>=1&&k<=3)?'மாதிரி மொத்தம்':'மொத்தம்'
+ const label=ids.includes(1)?'மாதிரி மொத்தம்':'மொத்தம்'
  const request=ids.every(k=>k>=10)?'கடையில் அருந்த விரும்புகிறேன்.':ids.some(k=>k>=10)?'தேநீர் கடையில் மட்டும். மற்ற பொருட்களுக்கான டெலிவரி விவரங்களைத் தெரிவிக்கவும்.':'டெலிவரி விவரங்களைத் தெரிவிக்கவும்.'
  const msg=['ஐந்திணை களஞ்சியம்',...ids.map(k=>names[k]+' '+weight[k]+' × '+q[k]+' = ₹'+price[k]*q[k]),label+' ₹'+total,request].join('\n')
  lines.innerHTML=ids.length?ids.map(k=>`<hr>${names[k]} · ${weight[k]}<div class=row><button onclick="change(${k},-1)">−</button>${q[k]}<button onclick="change(${k},1)">+</button>₹${q[k]*price[k]}</div>`).join('')+`<hr>${label} ₹${total}<p>ஆர்டரை உறுதிப்படுத்த இந்தப் பட்டியலைக் கடைக்கு அனுப்பவும்.</p><a class=btn target=_blank rel=noopener href="${wa(msg)}">WhatsApp-ல் அனுப்பவும்</a>`:'கூடை காலியாக உள்ளது'
@@ -57,7 +60,7 @@ function findItems(v){
  const term=v.trim().replace("மூலிகை டீ","மூலிகை").replace('டீ','தேநீர்')
  const items=cards.filter(i=>i!==10).map(i=>[i,names[i],tea])
  teas.forEach((t,k)=>items.push([10,t+' தேநீர்',k]))
- results.innerHTML=items.filter(([i,n])=>n.includes(term)||names[i].includes(term)).map(([i,n,k])=>`<a href="#p${i}" onclick="category.selectedIndex=0;tea=${k};render();searchBox.close()">${n}</a>`).join('')||'பொருள் கிடைக்கவில்லை'
+ results.innerHTML=items.filter(([i,n])=>n.includes(term)||names[i].includes(term)).map(([i,n,k])=>`<a href="#p${i}" onclick="category.selectedIndex=0;tea=${k};render();searchBox.close()">${n}${outOfStock.has(i)?' · Out of Stock':''}</a>`).join('')||'பொருள் கிடைக்கவில்லை'
 }
 render();findItems('')
 </script></html>
