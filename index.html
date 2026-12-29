@@ -89,7 +89,17 @@ html[lang=en] .brand{line-height:1.05}
 <a href="tel:+919789668289">கூடுதல் தொடர்பு +91 97896 68289</a>
 <a href="https://wa.me/917339070146" target="_blank" rel="noopener">WhatsApp-ல் தொடர்புகொள்ள ↗</a>
 <p>FSSAI பதிவு எண் 22426069000727</p></div><figure class="about-portrait"><img src="shop-portrait.webp" loading="lazy" width="720" height="702" alt="ஐந்திணை களஞ்சியம் – அறிமுகப் படம்"></figure></div></footer>
-<dialog id=cart><div class=row><h2>உங்கள் கூடை</h2><button onclick="cart.close()">×</button></div><div id=lines></div></dialog>
+<style>
+#cart{max-height:90dvh;overflow:auto}
+#cart .startOrder,#cart .orderGo{margin-top:18px;width:100%;justify-content:center;text-align:center}
+#cart .orderPrompt{background:#f5eddb;padding:16px;border-radius:3px 18px 18px;margin:12px 0;font-weight:600;overflow-wrap:anywhere}
+#cart .orderChoice{border:1px solid #b8c8ac;border-radius:14px;width:100%;padding:12px 15px;margin:10px 0;font-size:16px;text-align:left;justify-content:space-between}
+#cart .orderChoice:hover{background:#e9f0df}
+#cart .orderBack{font-size:14px;text-decoration:underline;margin-top:18px}
+#cart progress{width:100%;height:7px;accent-color:#24532f}
+#cart .orderSummary{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+#cart input{font-size:16px;margin-bottom:4px}
+</style><dialog id=cart><div class=row><h2>உங்கள் கூடை</h2><button onclick="cart.close()">×</button></div><div id=lines></div></dialog>
 <dialog id=searchBox><div class=row>பொருட்களைத் தேடுங்கள்<button onclick="searchBox.close()">×</button></div><input type=search placeholder="தேடல்" oninput="findItems(this.value)"><div id=results></div></dialog>
 <script>
 const teas=['புதினா','பசுமஞ்சள்','ஆவாரம்பூ','கொய்யா இலை','லெமன் கிராஸ்','சுக்குமல்லி','நாவல் விதை','செம்பருத்தி']
@@ -112,8 +122,6 @@ const isEnglish=document.documentElement.lang==='en'
 const eat=isEnglish?'Dine-in':'கடையில் சாப்பிட'
 const pickup=isEnglish?'In-store pickup':'கடையில் பார்சல் பெற'
 const teaOnly=isEnglish?'Herbal tea · Dine-in only':'மூலிகைத் தேநீர் · கடையில் மட்டும்'
-let service='eat'
-let shipping=false
 const courier=isEnglish?'Home delivery by courier':'கூரியர் மூலம் வீட்டு டெலிவரி'
 const feeNote=isEnglish?'Courier charges are excluded. Confirm your PIN code and delivery fee on WhatsApp.':'கூரியர் கட்டணம் மொத்தத்தில் சேர்க்கப்படவில்லை. WhatsApp-ல் அஞ்சல் குறியீட்டைத் தெரிவித்து கட்டணத்தை உறுதிப்படுத்தவும்.'
 const sizes={0:[0,34],2:[18,19,20,2],3:[37,38,39,3],4:[4,5,6,7],21:[21,22,23,24],27:[27,28]}
@@ -141,19 +149,7 @@ function change(i,d){
  const ids=price.map((_,k)=>k).filter(k=>q[k])
  const total=ids.reduce((a,k)=>a+price[k]*q[k],0)
  const label=ids.includes(1)?'மாதிரி மொத்தம்':'மொத்தம்'
- const available=ids.filter(k=>eligible.has(k))
- if(!available.length)shipping=false
- const shipped=k=>shipping&&eligible.has(k)
- const local=ids.filter(k=>!isTea(k)&&!shipped(k))
- if(!local.length)service='eat'
- const choices=[['eat',eat],['pickup',pickup]]
- const check=available.length?`<label style="display:block;margin:12px 0"><input type="checkbox" style="width:auto;margin:0 8px 0 0;accent-color:#214429" ${shipping?'checked':''} onchange="shipping=this.checked;change(0,0)">${courier}<small style="display:block">${[...new Set(available.map(k=>names[k]))].join(', ')}</small></label>`:''
- const picker=check+(local.length?`<label style="display:block;margin:12px 0">${shipping?local.map(k=>names[k]).join(', '):(isEnglish?'Order preference':'ஆர்டர் முறை')}<select style="display:block;width:100%;max-width:none" onchange="service=this.value;change(0,0)">${choices.map(([key,text])=>`<option value="${key}" ${service===key?'selected':''}>${text}</option>`).join('')}</select></label>`:'')
- const note=[shipping?feeNote:'',ids.some(isTea)?teaOnly:''].filter(Boolean).join(' · ')
- const method=k=>isTea(k)?eat:shipped(k)?courier:service==='pickup'?pickup:eat
- const request=shipping?(isEnglish?'Please confirm courier availability and charges.':'கூரியர் வசதியையும் கட்டணத்தையும் உறுதிப்படுத்தவும்.'):''
- const msg=['ஐந்திணை களஞ்சியம்',...ids.map(k=>names[k]+' '+weight[k]+' × '+q[k]+' = ₹'+price[k]*q[k]+' ('+method(k)+')'),label+' ₹'+total,request].join('\n')
- lines.innerHTML=ids.length?ids.map(k=>`<hr>${names[k]} · ${weight[k]}<br><small>${method(k)}</small><div class=row><button onclick="change(${k},-1)">−</button>${q[k]}<button onclick="change(${k},1)">+</button>₹${q[k]*price[k]}</div>`).join('')+`<hr>${label} ₹${total}${picker}<small>${note}</small><p>ஆர்டரை உறுதிப்படுத்த இந்தப் பட்டியலைக் கடைக்கு அனுப்பவும்.</p><a class=btn target=_blank rel=noopener href="${wa(msg)}">WhatsApp-ல் அனுப்பவும்</a>`:'கூடை காலியாக உள்ளது'
+ lines.innerHTML=ids.length?ids.map(k=>`<hr>${names[k]} · ${weight[k]}<div class=row><button onclick="change(${k},-1)">−</button>${q[k]}<button onclick="change(${k},1)">+</button>₹${q[k]*price[k]}</div>`).join('')+`<hr>${label} ₹${total}<button class="btn startOrder" onclick="startOrder()">${isEnglish?'Continue order →':'ஆர்டரைத் தொடரவும் →'}</button>`:'கூடை காலியாக உள்ளது'
 }
 function findItems(v){
  const term=v.trim().toLowerCase().replace("மூலிகை டீ","மூலிகை").replace('டீ','தேநீர்')
@@ -189,4 +185,4 @@ if(!sessionStorage.welcomed){
  greeting.showModal()
  sessionStorage.welcomed='yes'
 }
-</script></html>
+</script><script src="/order.js"></script></html>
