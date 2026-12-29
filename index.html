@@ -30,14 +30,15 @@ const weight=['250 கிராம்','1 கிலோ','1 கிலோ','1 க�
 const soups=[40,41,42,31,43]
 for(const id of soups){price[id]=30;weight[id]="1 பவுல்"}
 names.push('காளான் சூப்','தூதுவளை சூப்','முடவாட்டுக்கால் சூப்','முடக்கத்தான் சூப்')
-const outOfStock=new Set([3,37,38,39])
+// Keep retired ghee IDs unavailable so saved carts retain all other items.
+const outOfStock=new Set([3,35,36,37,38,39])
 const saved=JSON.parse(localStorage.basket||'[]')
 // Remove old pack selections once so a 50 g selection never becomes 1 kg.
 if(localStorage.spicePackVersion!=='2026-12-29'){saved[2]=0;saved[3]=0;localStorage.spicePackVersion='2026-12-29'}
 const q=price.map((_,i)=>!outOfStock.has(i)&&Number.isSafeInteger(saved[i])&&saved[i]>0?saved[i]:0)
 const cards=[0,4,8,9,10,25,26,27,29,30,...soups,32,33,21,1,2,3]
 const inShop=k=>soups.includes(k)||(k>=10&&k<18)||(k>=25&&k<=33)
-const sizes={0:[0,34],2:[18,19,20,2],3:[37,38,39,3],4:[4,5,6,7,35,36],21:[21,22,23,24],27:[27,28]}
+const sizes={0:[0,34],2:[18,19,20,2],3:[37,38,39,3],4:[4,5,6,7],21:[21,22,23,24],27:[27,28]}
 const selected={0:0,2:2,3:3,4:4,21:24,27:27}
 const categories=[[],[0,1,8,9],[2,3],[0,4,29,30,32,33],[10],[25,26,27,29,30,32,33],[21],soups]
 const art={27:["menu-jigarthanda.webp","center 55%","100% auto"],29:["menu-milk.webp","left 55%","200% auto"],30:["menu-milk.webp","right 55%","200% auto"],31:["menu-snacks.webp","right 23%","200% auto"],32:["menu-snacks.webp","left 77%","200% auto"],33:["menu-snacks.webp","right 77%","200% auto"]}
