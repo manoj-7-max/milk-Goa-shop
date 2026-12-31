@@ -2,11 +2,44 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404</title>
+<title>404 | Contact Administrator</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:white;color:#222;font:16px system-ui,sans-serif;text-align:center}
-h1{font-size:56px;margin:0}
-p{margin:.5rem 0}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#fffdf8;color:#173e35;font:16px system-ui,sans-serif;text-align:center}
+main{padding:24px}
+h1{font-size:clamp(54px,9vw,78px);letter-spacing:-.05em;margin:0;line-height:1.1}
+p{font-size:clamp(18px,3vw,23px);font-weight:600;text-wrap:balance;margin:16px auto 10px}
+small{font-size:16px;color:#596962}
+svg{width:168px;max-width:55vw}
+.coin{transform-origin:100px 48px;animation:drop 2.4s infinite}
+.pocket{transform-origin:100px 160px;animation:catch 2.4s infinite}
+@keyframes drop{
+ 0%,12%{opacity:0;transform:translateY(-20px) rotate(-20deg)}
+ 25%,46%{opacity:1;transform:translateY(0)}
+ 46%{animation-timing-function:ease-in}
+ 68%,100%{opacity:1;transform:translateY(83px) rotate(14deg)}
+}
+@keyframes catch{0%,66%,89%,100%{transform:none}72%{transform:scale(1.06,.9)}80%{transform:scale(.98,1.04)}}
+@media(prefers-reduced-motion:reduce){.coin,.pocket{animation:none}}
 </style>
-<main><h1>404</h1><p>Please pay the outstanding domain balance.</p><p>Contact Administrator</p></main>
+<main>
+<svg viewBox="0 0 200 184" aria-hidden="true">
+<defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffec95"/><stop offset="1" stop-color="#ffb631"/></linearGradient></defs>
+<ellipse cx="100" cy="165" rx="76" ry="7" fill="#173e35" opacity=".09"/>
+<path d="M34 112V91Q34 81 45 79L140 63Q154 61 154 74V117Z" fill="#123b32"/>
+<g class="coin">
+<circle cx="100" cy="48" r="27" fill="url(#gold)" stroke="#dd9120" stroke-width="3"/>
+<circle cx="100" cy="48" r="22" fill="none" stroke="#fff3b7" stroke-width="2"/>
+<path d="M91 36h18M91 43h18M96 36c12 0 12 14 0 14h-4l13 12" fill="none" stroke="#8c490d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="pocket">
+<rect x="34" y="88" width="132" height="74" rx="14" fill="#20745b"/>
+<rect x="40" y="94" width="120" height="62" rx="10" fill="none" stroke="#9fd0ac" stroke-dasharray="4 4"/>
+<rect x="120" y="109" width="51" height="32" rx="10" fill="#123b32"/>
+<circle cx="136" cy="125" r="5" fill="#ffd36d"/>
+</g>
+</svg>
+<h1>404</h1>
+<p>Please pay the domain balance amount</p>
+<small>Contact Administrator</small>
+</main>
 </html>
