@@ -69,3 +69,9 @@ done
 Expect HTTP 200. Also verify the storefront content and cart in a browser. Commit `1691c2c` restored the storefront and removed the temporary 404 configuration. For recovery, inspect the latest successful deployment and revert only the relevant faulty commit. Keep newer catalog and customer-contact updates intact.
 
 Designed by [Manoj Business Solutions](https://www.manojbusinesssolutions.in/).
+
+## Chithamur local search pages
+
+The Tamil and English homepages link to the shop's [Google profile](https://share.google/YJHpB4aBtQ89Ji8kS). Keep the store name, phone, hours and address consistent with the verified listing. Check the map pin at the shop entrance before adding coordinates.
+
+When product prices or pickup rules change, update the visible rows, examples, descriptions and JSON-LD on both language versions of `tea-shop-chithamur/` and `palkova-dairy-chithamur/`. These static pages share `local.css`. Check all six URLs in `sitemap.xml` and test links to the catalog on a phone.
